@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaldivesInChinese.com - Maldives in Chinese</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom font (Inter) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'maldives-blue': '#00BFFF',
+                        'ocean-dark': '#003366',
+                        'sand-light': '#FFFACD',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for background and effects */
+        .hero-bg {
+            background-image: url('https://placehold.co/1600x800/228dff/ffffff?text=Maldives+Ocean+View');
+            background-size: cover;
+            background-position: center;
+            /* Ensures the image is high contrast */
+            box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-10 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <div class="flex items-center space-x-2">
+                <!-- Logo/Site Name -->
+                <svg class="h-8 w-8 text-maldives-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h12m-9 5h9m-9 5h9m7-10l4-4-4-4M19 19l-4-4-4 4"></path>
+                </svg>
+                <span class="text-xl font-extrabold text-ocean-dark tracking-tighter" data-i18n="header-brand">MaldivesInChinese.com</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-gray-600 hover:text-maldives-blue transition duration-300 font-semibold" data-i18n="nav-home">Home</a>
+                <a href="#islands" class="text-gray-600 hover:text-maldives-blue transition duration-300 font-semibold" data-i18n="nav-islands">Islands & Resorts</a>
+                <a href="#tips" class="text-gray-600 hover:text-maldives-blue transition duration-300 font-semibold" data-i18n="nav-tips">Travel Tips</a>
+                <a href="#contact" class="text-white px-3 py-1.5 rounded-lg font-semibold bg-maldives-blue hover:bg-ocean-dark transition duration-300" data-i18n="nav-contact">Contact Us</a>
+                
+                <!-- Language Switcher -->
+                <button id="lang-switch" class="px-3 py-1.5 text-sm font-medium rounded-lg text-ocean-dark bg-gray-100 hover:bg-gray-200 transition duration-300">
+                    中文 / Chinese
+                </button>
+            </nav>
+
+            <!-- Mobile Menu Button (Hamburger) -->
+            <div class="flex items-center md:hidden space-x-2">
+                <button id="lang-switch-mobile" class="px-2 py-1 text-sm font-medium rounded-lg text-ocean-dark bg-gray-100 hover:bg-gray-200 transition duration-300">
+                    中文
+                </button>
+                <button id="mobile-menu-button" class="p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 py-2">
+            <nav class="flex flex-col space-y-2 px-4">
+                <a href="#home" class="block py-2 text-gray-800 hover:bg-gray-50 rounded-lg" data-i18n="nav-home-mobile">Home</a>
+                <a href="#islands" class="block py-2 text-gray-800 hover:bg-gray-50 rounded-lg" data-i18n="nav-islands-mobile">Islands & Resorts</a>
+                <a href="#tips" class="block py-2 text-gray-800 hover:bg-gray-50 rounded-lg" data-i18n="nav-tips-mobile">Travel Tips</a>
+                <a href="#contact" class="block py-2 text-white bg-maldives-blue rounded-lg text-center font-semibold hover:bg-ocean-dark" data-i18n="nav-contact-mobile">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-bg h-screen flex items-center justify-center text-center">
+            <div class="px-6 sm:px-12 lg:px-24">
+                <h1 class="text-5xl sm:text-7xl font-extrabold text-white leading-tight mb-4" data-i18n="hero-h1">
+                    Discover Paradise
+                </h1>
+                <h2 class="text-3xl sm:text-4xl font-light text-sand-light mb-8" data-i18n="hero-h2">
+                    Tànsuǒ Tiāntáng (探索天堂)
+                </h2>
+                <p class="text-xl text-white max-w-2xl mx-auto mb-10" data-i18n="hero-p">
+                    Your dream vacation starts here. We offer the most comprehensive Maldives travel information, tailored for Chinese tourists.
+                </p>
+                <a href="#islands" class="inline-block px-10 py-4 bg-maldives-blue text-white text-xl font-bold rounded-full shadow-xl hover:bg-ocean-dark transition duration-300 transform hover:scale-105" data-i18n="hero-cta">
+                    Plan Your Trip Now &rarr;
+                </a>
+            </div>
+        </section>
+
+        <!-- Feature Section -->
+        <section id="features" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h3 class="text-4xl font-bold text-ocean-dark mb-12" data-i18n="why-h3">
+                    Why Choose Maldives?
+                </h3>
+                <div class="grid md:grid-cols-3 gap-10">
+                    <!-- Feature 1: Luxury -->
+                    <div class="p-8 bg-white rounded-xl shadow-2xl border-t-4 border-maldives-blue transform hover:scale-[1.02] transition duration-300">
+                        <svg class="h-12 w-12 text-maldives-blue mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.103A.999.999 0 0117 8H7a.999.999 0 00-.777 1.638l3.777 3.777a.999.999 0 010 1.414l-3.777 3.777A.999.999 0 007 20h10a.999.999 0 00.618-1.897L10.777 14.12l3.777-3.777A.999.999 0 0017 8h-4.618z" />
+                        </svg>
+                        <h4 class="text-2xl font-semibold mb-2 text-ocean-dark" data-i18n="feature-1-h4">Luxury & Service</h4>
+                        <p class="text-gray-600 mb-4" data-i18n="feature-1-pinyin">Háohuá yǔ Fúwù</p>
+                        <p class="text-sm text-gray-500" data-i18n="feature-1-desc">
+                            Experience world-class accommodation and unparalleled personalized service, from overwater villas to private butlers.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2: Visa-Free -->
+                    <div class="p-8 bg-white rounded-xl shadow-2xl border-t-4 border-maldives-blue transform hover:scale-[1.02] transition duration-300">
+                        <svg class="h-12 w-12 text-maldives-blue mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-2-6h4m4-1H8M4 11h16m-4 0a4 4 0 00-4-4V7a4 4 0 00-4 4h8z" />
+                        </svg>
+                        <h4 class="text-2xl font-semibold mb-2 text-ocean-dark" data-i18n="feature-2-h4">Visa-Free Entry</h4>
+                        <p class="text-gray-600 mb-4" data-i18n="feature-2-pinyin">Miǎn Qiānzhèng Rùnjìng</p>
+                        <p class="text-sm text-gray-500" data-i18n="feature-2-desc">
+                            Chinese citizens can enjoy a 30-day free visa-on-arrival, making spontaneous travel easier than ever.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3: Convenience -->
+                    <div class="p-8 bg-white rounded-xl shadow-2xl border-t-4 border-maldives-blue transform hover:scale-[1.02] transition duration-300">
+                        <svg class="h-12 w-12 text-maldives-blue mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <h4 class="text-2xl font-semibold mb-2 text-ocean-dark" data-i18n="feature-3-h4">Direct Flights</h4>
+                        <p class="text-gray-600 mb-4" data-i18n="feature-3-pinyin">Zhíháng Hángbān</p>
+                        <p class="text-sm text-gray-500" data-i18n="feature-3-desc">
+                            Direct flights are available from major Chinese cities to Malé, significantly shortening your travel time.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Islands & Resorts Section -->
+        <section id="islands" class="py-16 sm:py-24 bg-sand-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-4xl font-bold text-ocean-dark text-center mb-12" data-i18n="islands-h3">
+                    Featured Islands & Resorts
+                </h3>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Island Card 1 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/003366/ffffff?text=Resort+Image+1" alt="Luxury Resort View" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-2xl font-bold text-ocean-dark mb-2" data-i18n="resort-1-h4">Private Island Retreat</h4>
+                            <p class="text-maldives-blue text-sm mb-4" data-i18n="resort-1-subtitle">Luxurious Seclusion</p>
+                            <p class="text-gray-600 text-sm" data-i18n="resort-1-desc">
+                                Ultimate luxury and privacy, perfect for honeymoons and high-end family vacations. Chinese-speaking staff are available.
+                            </p>
+                            <a href="#" class="mt-4 inline-block text-maldives-blue hover:text-ocean-dark font-medium text-sm" data-i18n="resort-cta">Discover More &rarr;</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Island Card 2 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/003366/ffffff?text=Resort+Image+2" alt="Snorkeling View" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-2xl font-bold text-ocean-dark mb-2" data-i18n="resort-2-h4">Snorkeling Paradise</h4>
+                            <p class="text-maldives-blue text-sm mb-4" data-i18n="resort-2-subtitle">Marine Life Abundance</p>
+                            <p class="text-gray-600 text-sm" data-i18n="resort-2-desc">
+                                Featuring excellent coral reefs and rich marine life, this is the top choice for water sports enthusiasts.
+                            </p>
+                            <a href="#" class="mt-4 inline-block text-maldives-blue hover:text-ocean-dark font-medium text-sm" data-i18n="resort-cta-2">Discover More &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Island Card 3 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden lg:col-span-1 md:col-span-2">
+                        <img src="https://placehold.co/600x400/003366/ffffff?text=Resort+Image+3" alt="Family Water Villa" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-2xl font-bold text-ocean-dark mb-2" data-i18n="resort-3-h4">Family-Friendly Stays</h4>
+                            <p class="text-maldives-blue text-sm mb-4" data-i18n="resort-3-subtitle">Fun for All Ages</p>
+                            <p class="text-gray-600 text-sm" data-i18n="resort-3-desc">
+                                Equipped with kids' clubs and family water villas, offering convenience and fun for visitors with children.
+                            </p>
+                            <a href="#" class="mt-4 inline-block text-maldives-blue hover:text-ocean-dark font-medium text-sm" data-i18n="resort-cta-3">Discover More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Travel Tips Call to Action -->
+        <section id="tips" class="py-16 sm:py-24 bg-gray-100">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center bg-white p-10 rounded-xl shadow-xl">
+                <h3 class="text-3xl font-bold text-ocean-dark mb-4" data-i18n="tips-h3">
+                    Comprehensive Travel Tips
+                </h3>
+                <p class="text-lg text-gray-600 mb-6" data-i18n="tips-p">
+                    From the best time to visit and budget planning to local culture and customs, we've prepared everything you need to know.
+                </p>
+                <a href="#" class="inline-block px-8 py-3 bg-ocean-dark text-white font-semibold rounded-lg hover:bg-maldives-blue transition duration-300" data-i18n="tips-cta">
+                    View Complete Guide &rarr;
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 sm:py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-4xl font-bold text-ocean-dark text-center mb-12" data-i18n="contact-h3">
+                    Contact Us
+                </h3>
+                <div class="bg-white p-8 rounded-xl shadow-2xl">
+                    <form>
+                        <div class="mb-4">
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="contact-label-name">Name</label>
+                            <input type="text" id="name" name="name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-maldives-blue focus:border-maldives-blue" data-i18n="contact-placeholder-name" placeholder="Enter your name">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="contact-label-email">Email</label>
+                            <input type="email" id="email" name="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-maldives-blue focus:border-maldives-blue" data-i18n="contact-placeholder-email" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="contact-label-message">Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-maldives-blue focus:border-maldives-blue" data-i18n="contact-placeholder-message" placeholder="Write your question or suggestion"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-maldives-blue text-white font-bold rounded-lg hover:bg-ocean-dark transition duration-300" data-i18n="contact-cta-submit">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ocean-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-4 text-xl font-bold" data-i18n="footer-brand">MaldivesInChinese.com</p>
+            <div class="flex flex-wrap justify-center space-x-6 text-sm mb-4">
+                <a href="#home" class="hover:text-maldives-blue" data-i18n="nav-home">Home</a>
+                <a href="#islands" class="hover:text-maldives-blue" data-i18n="nav-islands">Islands & Resorts</a>
+                <a href="#tips" class="hover:text-maldives-blue" data-i18n="nav-tips">Travel Tips</a>
+                <a href="#contact" class="hover:text-maldives-blue" data-i18n="nav-contact">Contact Us</a>
+            </div>
+            <p class="text-gray-400 text-sm mt-4" data-i18n="footer-copyright">
+                &copy; 2025 MaldivesInChinese.com. All Rights Reserved. Made with love from the Maldives.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle and Translation Logic -->
+    <script>
+        // --- Translation Data ---
+        const translations = {
+            'header-brand': { en: 'MaldivesInChinese.com', zh: '马尔代夫中文网' },
+            'nav-home': { en: 'Home', zh: '首页' },
+            'nav-islands': { en: 'Islands & Resorts', zh: '岛屿与度假村' },
+            'nav-tips': { en: 'Travel Tips', zh: '旅行攻略' },
+            'nav-contact': { en: 'Contact Us', zh: '联系我们' },
+            'nav-home-mobile': { en: 'Home', zh: '首页' },
+            'nav-islands-mobile': { en: 'Islands & Resorts', zh: '岛屿与度假村' },
+            'nav-tips-mobile': { en: 'Travel Tips', zh: '旅行攻略' },
+            'nav-contact-mobile': { en: 'Contact Us', zh: '联系我们' },
+            
+            'hero-h1': { en: 'Discover Paradise', zh: '探索天堂' },
+            'hero-h2': { en: 'Tànsuǒ Tiāntáng (探索天堂)', zh: 'Tànsuǒ Tiāntáng (Discover Paradise)' },
+            'hero-p': { en: 'Your dream vacation starts here. We offer the most comprehensive Maldives travel information, tailored for Chinese tourists.', zh: '您的梦想假期从这里开始。我们提供最全面的马尔代夫旅游信息，专为中文游客打造。' },
+            'hero-cta': { en: 'Plan Your Trip Now →', zh: '立即规划行程 →' },
+
+            'why-h3': { en: 'Why Choose Maldives?', zh: '为什么选择马尔代夫?' },
+            
+            'feature-1-h4': { en: 'Luxury & Service', zh: '豪华与服务' },
+            'feature-1-pinyin': { en: 'Háohuá yǔ Fúwù', zh: 'Háohuá yǔ Fúwù' },
+            'feature-1-desc': { en: 'Experience world-class accommodation and unparalleled personalized service, from overwater villas to private butlers.', zh: '从水上别墅到私人管家，体验世界一流的住宿和无与伦比的个性化服务。' },
+
+            'feature-2-h4': { en: 'Visa-Free Entry', zh: '免签证入境' },
+            'feature-2-pinyin': { en: 'Miǎn Qiānzhèng Rùnjìng', zh: 'Miǎn Qiānzhèng Rùnjìng' },
+            'feature-2-desc': { en: 'Chinese citizens can enjoy a 30-day free visa-on-arrival, making spontaneous travel easier than ever.', zh: '中国公民可享受30天免费落地签，说走就走的旅行从未如此简单便捷。' },
+
+            'feature-3-h4': { en: 'Direct Flights', zh: '直航航班' },
+            'feature-3-pinyin': { en: 'Zhíháng Hángbān', zh: 'Zhíháng Hángbān' },
+            'feature-3-desc': { en: 'Direct flights are available from major Chinese cities to Malé, significantly shortening your travel time.', zh: '从中国各大城市均有直飞马累的航班，大幅缩短您的旅途时间。' },
+
+            'islands-h3': { en: 'Featured Islands & Resorts', zh: '精选岛屿与度假村' },
+            'resort-1-h4': { en: 'Private Island Retreat', zh: '私人岛屿度假村' },
+            'resort-1-subtitle': { en: 'Luxurious Seclusion', zh: '极致私密' },
+            'resort-1-desc': { en: 'Ultimate luxury and privacy, perfect for honeymoons and high-end family vacations. Chinese-speaking staff are available.', zh: '极致奢华与私密性，适合蜜月和顶级家庭度假。提供中文服务员。' },
+
+            'resort-2-h4': { en: 'Snorkeling Paradise', zh: '浮潜圣地' },
+            'resort-2-subtitle': { en: 'Marine Life Abundance', zh: '海洋生物丰富' },
+            'resort-2-desc': { en: 'Featuring excellent coral reefs and rich marine life, this is the top choice for water sports enthusiasts.', zh: '拥有绝佳的珊瑚礁和丰富的海洋生物，是水上运动爱好者的首选。' },
+            
+            'resort-3-h4': { en: 'Family-Friendly Stays', zh: '家庭友好型' },
+            'resort-3-subtitle': { en: 'Fun for All Ages', zh: '老少皆宜' },
+            'resort-3-desc': { en: 'Equipped with kids\' clubs and family water villas, offering convenience and fun for visitors with children.', zh: '设有儿童俱乐部和家庭水屋，为携带孩子的游客提供便利与乐趣。' },
+
+            'resort-cta': { en: 'Discover More →', zh: '了解更多 →' },
+            'resort-cta-2': { en: 'Discover More →', zh: '了解更多 →' },
+            'resort-cta-3': { en: 'Discover More →', zh: '了解更多 →' },
+
+            'tips-h3': { en: 'Comprehensive Travel Tips', zh: '旅行攻略' },
+            'tips-p': { en: 'From the best time to visit and budget planning to local culture and customs, we\'ve prepared everything you need to know.', zh: '从最佳旅行时间、预算规划到当地文化和习俗，我们为您准备了一切所需信息。' },
+            'tips-cta': { en: 'View Complete Guide →', zh: '查看完整攻略 →' },
+            
+            'contact-h3': { en: 'Contact Us', zh: '联系我们' },
+            'contact-label-name': { en: 'Name', zh: '姓名' },
+            'contact-placeholder-name': { en: 'Enter your name', zh: '输入您的姓名' },
+            'contact-label-email': { en: 'Email', zh: '电子邮件' },
+            'contact-placeholder-email': { en: 'Enter your email', zh: '输入您的电子邮件' },
+            'contact-label-message': { en: 'Message', zh: '留言' },
+            'contact-placeholder-message': { en: 'Write your question or suggestion', zh: '请写下您的疑问或建议' },
+            'contact-cta-submit': { en: 'Send Message', zh: '发送消息' },
+
+            'footer-brand': { en: 'MaldivesInChinese.com', zh: '马尔代夫中文网' },
+            'footer-copyright': { en: '© 2025 MaldivesInChinese.com. All Rights Reserved. Made with love from the Maldives.', zh: '© 2025 马尔代夫中文网. 版权所有. 在马尔代夫精心制作.' },
+        };
+
+        let currentLang = 'en';
+
+        // Function to apply translation across the page
+        const applyTranslation = (lang) => {
+            // Translate elements based on data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[key] && translations[key][lang]) {
+                    // Handle input/textarea placeholders
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = translations[key][lang];
+                    } else {
+                        // Handle standard elements
+                        el.textContent = translations[key][lang];
+                    }
+                }
+            });
+            
+            // Update the language switcher buttons
+            const langSwitchDesktop = document.getElementById('lang-switch');
+            const langSwitchMobile = document.getElementById('lang-switch-mobile');
+
+            if (lang === 'en') {
+                langSwitchDesktop.textContent = '中文 / Chinese';
+                langSwitchMobile.textContent = '中文';
+                document.documentElement.lang = 'en';
+                document.title = 'MaldivesInChinese.com - Maldives in Chinese';
+            } else {
+                langSwitchDesktop.textContent = 'English / 英文';
+                langSwitchMobile.textContent = 'English';
+                document.documentElement.lang = 'zh-CN';
+                document.title = 'MaldivesInChinese.com - 马尔代夫中文网';
+            }
+            
+            currentLang = lang;
+        };
+
+        // Function to toggle language
+        const toggleLanguage = () => {
+            const newLang = currentLang === 'en' ? 'zh' : 'en';
+            applyTranslation(newLang);
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const langSwitchDesktop = document.getElementById('lang-switch');
+            const langSwitchMobile = document.getElementById('lang-switch-mobile');
+
+            // Set up mobile menu toggle
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Hide menu on link click (for smooth scrolling)
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Set up language switchers
+            langSwitchDesktop.addEventListener('click', toggleLanguage);
+            langSwitchMobile.addEventListener('click', toggleLanguage);
+
+            // Apply default language (English) on load
+            applyTranslation(currentLang);
+        });
+    </script>
+
+</body>
+</html>
